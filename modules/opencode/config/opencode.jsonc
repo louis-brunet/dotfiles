@@ -60,6 +60,7 @@
       "az version *": "allow",
       "basename *": "allow",
       "brew list *": "allow",
+      "browse *": "allow",
       "cat *": "allow",
       "command -v *": "allow",
       "cut *": "allow",
@@ -228,6 +229,7 @@
       "git diff *": "allow",
       "git diff-tree *": "allow",
       "git fetch *": "allow",
+      "git hash-object *": "allow",
       "git grep *": "allow",
       "git log *": "allow",
       "git ls-files *": "allow",
@@ -294,10 +296,18 @@
       "type": "local",
       "command": [
         "npx",
-        "@playwright/mcp@latest"
+        "@playwright/mcp@latest",
+        // NOTE: WSL-only setup
+        "--executable-path",
+        "/mnt/c/Program Files/Google/Chrome/Application/chrome.exe",
+        "--extension",
+        "--browser",
+        "chrome"
       ],
-      "environment": {},
-      "enabled": true
+      "environment": {
+        "PLAYWRIGHT_MCP_EXTENSION_TOKEN": ""
+      },
+      "enabled": false
     },
     "shadcn": {
       "type": "local",
@@ -307,6 +317,20 @@
         "mcp"
       ],
       "enabled": false
+    },
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "/home/louis/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/home/louis",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
     }
     // "figma": {
     //   "type": "remote",
