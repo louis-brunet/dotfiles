@@ -12,6 +12,8 @@ else
     exit 1
 fi
 
+npx @opencode/browse install
+
 if npm install -g ts-node && ts_node_version=$(npx ts-node --version); then
     echo "✅ installed ts-node $ts_node_version for OpenCode"
 else
