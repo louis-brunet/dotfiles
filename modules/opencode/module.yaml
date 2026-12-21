@@ -6,8 +6,12 @@ platforms:
   - macos
 depends:
   - base
+  - python
+  - uv
 provides:
   - opencode
+  - graphify
+  - browse
 tags:
   - ai
   - development

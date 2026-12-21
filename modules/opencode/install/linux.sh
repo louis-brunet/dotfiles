@@ -12,6 +12,13 @@ else
     exit 1
 fi
 
+# Opencode Browse (browser extension installed separately + MCP/CLI)
+npx @opencode/browse install
+
+# Graphify
+uv tool install graphifyy
+graphify install --platform opencode
+
 if npm install -g ts-node && ts_node_version=$(npx ts-node --version); then
     echo "✅ installed ts-node $ts_node_version for OpenCode"
 else
