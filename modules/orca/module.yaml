@@ -1,0 +1,15 @@
+name: orca
+description: "Orca agent development environment (Linux AppImage)"
+version: "1.0.0"
+platforms:
+  - linux
+depends:
+  - base
+provides:
+  - orca
+tags:
+  - ai
+  - development
+  - editor
+health_check: |
+  test -x "$HOME/.local/bin/orca.AppImage"

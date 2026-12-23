@@ -1,0 +1,14 @@
+name: github
+description: "GitHub CLI (gh)"
+version: "1.0.0"
+platforms:
+  - linux
+depends:
+  - base
+provides:
+  - gh
+tags:
+  - git
+  - development
+health_check: |
+  gh --version
